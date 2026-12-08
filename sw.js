@@ -1,5 +1,5 @@
 /* Service worker — The Church of Pentecost, Anyaa District */
-const CACHE = 'cop-anyaa-v2';
+const CACHE = 'cop-anyaa-v3';
 const ASSETS = [
   './', './index.html', './config.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
