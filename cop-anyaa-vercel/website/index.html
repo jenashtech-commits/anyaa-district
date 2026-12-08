@@ -347,6 +347,149 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ o
 @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 .pe-av{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--cop-red);flex:none}
 </style>
+
+<style id="anyaa-premium-overhaul">
+/* AN YAA DISTRICT — PREMIUM VISUAL SYSTEM */
+:root{
+  --cop-blue:#17245b;--cop-blue-2:#24377d;--cop-blue-light:#5268b8;
+  --cop-gold:#d92c36;--cop-gold-soft:#f5d7d9;--cop-red:#d92c36;
+  --cream:#f5f6fa;--ink:#18213d;--white:#fff;
+  --glass:rgba(255,255,255,.12);--shadow:0 18px 48px rgba(21,35,82,.10);--r:22px;
+}
+html{scroll-padding-top:96px}
+body{background:#f4f6fb;color:#1b2544;line-height:1.6}
+.bg-wrap{display:none}
+header{background:rgba(255,255,255,.94);border-bottom:1px solid #e8ebf3;backdrop-filter:blur(18px);box-shadow:0 5px 24px rgba(20,35,80,.06)}
+.nav{max-width:1320px;padding:13px 28px;min-height:78px}
+.brand{color:#18265d;gap:13px}
+.brand .logo-slot{width:48px;height:48px;border:1px solid #e8ebf3;box-shadow:0 5px 16px rgba(20,35,80,.10)}
+.brand b{font-family:'Mulish',sans-serif;font-size:17px;letter-spacing:-.4px}
+.brand small{color:#7782a1;letter-spacing:1.7px;font-size:9px;margin-top:4px}
+nav.menu{gap:3px}
+nav.menu a{color:#536080;padding:10px 12px;font-size:12px;font-weight:800;letter-spacing:.1px;border-radius:10px}
+nav.menu a:hover{background:#f1f3fa;color:#17245b}
+nav.menu a.live{background:#d92c36;color:#fff;box-shadow:0 6px 15px rgba(217,44,54,.18)}
+.acct .signin{background:#17245b;color:#fff;border-radius:10px;padding:10px 16px}
+.acct .who{background:#f1f3f9;color:#24315f;border:1px solid #e3e7f0}
+.burger{background:#f0f2f8;color:#17245b;border:1px solid #e6e9f1}
+main{max-width:1320px;padding:0 28px}
+section{padding:76px 0;scroll-margin-top:92px}
+.hero{
+  margin:30px 0 20px;padding:92px 46px 54px;min-height:480px;
+  border-radius:30px;overflow:hidden;text-align:left;
+  background:radial-gradient(ellipse at 82% 15%,rgba(116,139,221,.34),transparent 35%),
+             radial-gradient(ellipse at 5% 100%,rgba(217,44,54,.18),transparent 38%),
+             linear-gradient(125deg,#111b4a 0%,#1b2b68 55%,#273c86 100%);
+  box-shadow:0 28px 70px rgba(20,33,83,.22);position:relative;
+}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-110px;bottom:-230px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 86px rgba(255,255,255,.02);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .tag{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#f0c9cb;padding:9px 15px;font-size:10px;letter-spacing:2.2px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,82px);max-width:760px;line-height:.98;margin:24px 0 16px;text-shadow:none;letter-spacing:-1px}
+.hero h1 span{color:#f1b6bb}
+.hero p{max-width:650px;margin:0 0 28px;color:#dce3f8;font-size:16px;line-height:1.8}
+.hero .btns{justify-content:flex-start}
+.btn{border-radius:12px;padding:14px 21px;font-size:13px;letter-spacing:.1px}
+.btn-gold{background:#d92c36;color:#fff;box-shadow:0 10px 22px rgba(217,44,54,.22)}
+.btn-gold:hover{background:#bd202b;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#fff}
+.stats{max-width:780px;margin:50px 0 0;gap:12px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:15px;text-align:left;padding:16px 18px}
+.stat b{font-family:'Mulish',sans-serif;font-size:25px;color:#fff;font-weight:800}
+.stat span{font-size:9px;letter-spacing:1.2px;color:#c7d1ed}
+.home-cards{margin:26px 0 0;max-width:780px}
+.hcard{border-radius:15px}
+.sec-head{text-align:left;margin-bottom:30px}
+.sec-head .kicker{color:#d92c36;letter-spacing:2.2px;font-size:10px}
+.sec-head h2{font-family:'Cormorant Garamond',serif;color:#17245b;font-size:clamp(34px,4vw,48px);line-height:1.08;margin-top:7px}
+.sec-head p{color:#69748f;margin:9px 0 0;font-size:14px;max-width:700px}
+.card,.exec,.asm,.sched,.pastors{background:#fff;border:1px solid #e9ecf3;box-shadow:0 12px 34px rgba(24,39,88,.07);border-radius:20px}
+.about{gap:22px}
+.about .card{padding:34px}
+.about h3{font-family:'Cormorant Garamond',serif;color:#17245b;font-size:32px}
+.about p{color:#58647f;font-size:14px;line-height:1.85}
+.val{background:#f5f6fa;border-left:3px solid #d92c36;border-radius:12px}
+.val b{color:#1b2a64}.val span{color:#78829a}
+.vision{background:linear-gradient(145deg,#17245b,#2b4088);border-radius:20px;box-shadow:0 16px 34px rgba(24,39,88,.15)}
+.vision .kicker{color:#f2b8bd}
+.pastors{padding:24px}
+.pastors h4,.sched h4{font-family:'Cormorant Garamond',serif;font-size:25px;color:#17245b}
+.pastors .pr{color:#64708b;border-bottom:1px solid #edf0f5;padding:12px 0}
+.pastors .pr b{color:#26366f}
+.grid-exec{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.exec{padding-bottom:22px;transition:transform .25s,box-shadow .25s}
+.exec:hover,.asm:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(24,39,88,.13)}
+.exec .photo{height:145px;background:linear-gradient(135deg,#17245b,#334b9a)}
+.exec .avatar{border:4px solid #fff;box-shadow:0 5px 18px rgba(24,39,88,.18)}
+.exec b{color:#1c2b65;font-size:16px;margin-top:42px}
+.exec span{color:#7a849b}
+.grid-asm{grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px}
+.asm{transition:transform .25s,box-shadow .25s}
+.asm .top{background:linear-gradient(135deg,#17245b,#2c4188);padding:23px 24px 18px}
+.asm .top small{color:#f0c4c7}
+.asm .top h3{font-family:'Cormorant Garamond',serif;font-size:29px}
+.asm .top .badge{background:rgba(255,255,255,.15)}
+.asm .body{padding:20px 23px 22px}
+.asm .row{color:#596581;font-size:13px}
+.asm .mem div{background:#f4f6fa;border:1px solid #edf0f5}
+.asm .mem b{font-family:'Mulish',sans-serif;font-size:17px;color:#1c2b65}
+.asm .mem span{font-size:9px;letter-spacing:.8px}
+.asm .acts button{border-radius:10px}
+.grid-gal{gap:16px}
+.gal{border-radius:18px;box-shadow:0 12px 28px rgba(24,39,88,.12)}
+.media{gap:24px}
+.player{border-radius:20px;box-shadow:0 18px 42px rgba(24,39,88,.15)}
+.sched{padding:24px}
+.sched .item{border-bottom:1px solid #edf0f5;padding:13px 0}
+.sched .item b{color:#26366f}.sched .item span{color:#78829a}
+.plat{border:1px solid #e9ecf3;border-radius:13px;box-shadow:0 8px 20px rgba(24,39,88,.06)}
+.plat:hover{background:#17245b}
+footer{background:#111a43;border-top:1px solid rgba(255,255,255,.08);margin-top:56px}
+.foot{max-width:1320px;padding:52px 28px;gap:42px}
+.foot h5{font-family:'Cormorant Garamond',serif;font-size:25px}
+.foot a,.foot p{line-height:1.8}
+.copy{color:#8995b8;border-top:1px solid rgba(255,255,255,.1)}
+.fab{width:54px;height:54px;box-shadow:0 10px 25px rgba(13,25,67,.22)}
+.fab.ai{background:#fff;border:1px solid #e7eaf2}
+.fab.ai svg{stroke:#17245b!important}
+#chat{border:1px solid #e6eaf2;box-shadow:0 25px 80px rgba(13,25,67,.25)}
+.chat-head{background:linear-gradient(120deg,#17245b,#2b4088)}
+#adminBar{background:rgba(17,26,67,.97);backdrop-filter:blur(16px)}
+#adminBar .tag{background:#d92c36;color:#fff}
+.edit-btn{background:#d92c36;color:#fff}
+.overlay{background:rgba(9,17,47,.62);backdrop-filter:blur(8px)}
+.modal{border:1px solid #e7eaf2;box-shadow:0 30px 90px rgba(9,17,47,.28)}
+.modal-head h3{color:#17245b}
+.list-row .ic{background:#17245b}
+@media(max-width:980px){
+ nav.menu{top:76px;right:16px;left:16px;background:#fff;border:1px solid #e7eaf2;box-shadow:0 18px 50px rgba(20,35,80,.16);padding:12px}
+ nav.menu a{color:#33416c;padding:12px 14px}
+ nav.menu a:hover{background:#f2f4f9}
+ nav.menu a.live{color:#fff}
+ .acct{padding:8px 10px}
+}
+@media(max-width:700px){
+ .nav{padding:10px 16px;min-height:68px}
+ main{padding:0 16px}
+ section{padding:54px 0}
+ .hero{margin:16px 0 8px;padding:64px 24px 28px;min-height:0;border-radius:22px}
+ .hero h1{font-size:clamp(43px,12vw,62px)}
+ .hero p{font-size:14px}
+ .hero .btns{align-items:stretch}
+ .hero .btns .btn{justify-content:center;width:100%}
+ .stats{margin-top:34px;gap:9px}
+ .stat{padding:13px}
+ .stat b{font-size:22px}
+ .sec-head{margin-bottom:24px}
+ .about .card{padding:24px}
+ .vals{gap:9px}
+ .foot{padding:38px 18px;gap:25px}
+ .fab-wrap{right:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .exec,.asm,.btn,.fab{transition:none!important}
+}
+</style>
 </head>
 <body>
 
