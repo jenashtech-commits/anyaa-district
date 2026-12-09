@@ -21,7 +21,6 @@ css.textContent=[
 ].join('');
 document.head.appendChild(css);
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function records(){try{return Array.isArray(content.executives)?content.executives:[]}catch(e){return []}}
 function ministries(){try{content.ministries=Array.isArray(content.ministries)?content.ministries:[];return content.ministries}catch(e){return []}}
 function admin(){try{return !!(session&&session.type==='admin'&&typeof requireAdmin==='function')}catch(e){return false}}
 function safeUrl(v){try{var u=new URL(v);return /^https?:$/.test(u.protocol)?u.href:''}catch(e){return ''}}
@@ -31,15 +30,14 @@ function card(item,kind){
 }
 function render(){
  var root=document.getElementById('leadershipDirectory');if(!root)return;
- var execs=records().filter(function(e){return e.name&&!/^\[add name\]$/i.test(e.name.trim())});
  var ms=ministries().filter(function(m){return m.name||m.title});
- root.innerHTML='<div class="lm-wrap"><div><div class="lm-heading"><h3>District Leadership</h3></div>'+(execs.length?'<div class="lm-grid">'+execs.map(function(e){return card(e,'leader')}).join('')+'</div>':'<div class="lm-empty">Leadership profiles will be published here.</div>')+'</div><div><div class="lm-heading"><h3>Our Ministries</h3>'+(admin()?'<button class="btn btn-blue btn-sm" type="button" onclick="manageMinistries()">Manage</button>':'')+'</div>'+(ms.length?'<div class="lm-grid">'+ms.map(function(m){return card(m,'ministry')}).join('')+'</div>':'<div class="lm-empty">Ministry information will be added soon.</div>')+'</div></div>';
+ root.innerHTML='<div class="lm-wrap"><div><div class="lm-heading"><h3>Ministries</h3>'+(admin()?'<button class="btn btn-blue btn-sm" type="button" onclick="manageMinistries()">Manage</button>':'')+'</div>'+(ms.length?'<div class="lm-grid">'+ms.map(function(m){return card(m,'ministry')}).join('')+'</div>':'<div class="lm-empty">Ministry information will be added soon.</div>')+'</div></div>';
  var manage=document.getElementById('ministriesAdmin');if(manage)manage.style.display=admin()?'block':'none';
 }
 window.manageMinistries=function(){
  if(!requireAdmin())return;
  var rows=ministries().map(function(m,i){return '<div class="lm-admin-row"><span>'+esc(m.name||m.title)+' · '+esc(m.category||'Ministry')+'</span><button onclick="editMinistry('+i+')">Edit</button><button onclick="deleteMinistry('+i+')">Delete</button></div>'}).join('');
- modal('<div class="modal-head"><h3>Manage Ministries</h3><button class="x" onclick="closeModal()">✕</button></div><div class="modal-body">'+(rows||'<p>No ministry profiles have been added yet.</p>')+'<button class="btn btn-gold full-btn" onclick="editMinistry(-1)">＋ Add Ministry</button><p class="hint">Leadership profiles are managed separately under Manage leadership.</p></div>',true);
+ modal('<div class="modal-head"><h3>Manage Ministries</h3><button class="x" onclick="closeModal()">✕</button></div><div class="modal-body">'+(rows||'<p>No ministry profiles have been added yet.</p>')+'<button class="btn btn-gold full-btn" onclick="editMinistry(-1)">＋ Add Ministry</button></div>',true);
 };
 window.editMinistry=function(i){
  if(!requireAdmin())return;
