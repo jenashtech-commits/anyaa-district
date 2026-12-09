@@ -876,6 +876,30 @@ footer{background:#111a43;border-top:1px solid rgba(255,255,255,.08);margin-top:
     white-space:nowrap !important;
   }
 }
+
+/* FIX: restore strong blue header/nav contrast after premium stylesheet */
+header{
+  background:#123b82 !important;
+  border-bottom:3px solid #ffd43b !important;
+  box-shadow:0 5px 24px rgba(12,35,80,.18) !important;
+}
+header .brand,header .brand b{color:#fff !important}
+header .brand small{color:#ffe078 !important}
+header nav.menu{background:transparent !important}
+header nav.menu a{color:#fff !important;background:transparent !important}
+header nav.menu a:hover{color:#ffe078 !important;background:rgba(255,255,255,.14) !important}
+header nav.menu a.live{background:#ffd43b !important;color:#123b82 !important}
+header .acct .signin{background:#ffd43b !important;color:#123b82 !important}
+header .acct .who{background:rgba(255,255,255,.14) !important;color:#fff !important;border:1px solid rgba(255,255,255,.25) !important}
+header .acct .who b{color:#ffe078 !important}
+header .burger{background:#ffd43b !important;color:#123b82 !important;border:1px solid #ffe078 !important}
+@media(max-width:980px){
+  header nav.menu{background:#123b82 !important;border:1px solid rgba(255,212,59,.65) !important;box-shadow:0 16px 35px rgba(0,0,0,.2) !important}
+  header nav.menu a{color:#fff !important}
+  header nav.menu a:hover{background:rgba(255,255,255,.14) !important;color:#ffe078 !important}
+  header nav.menu a.live{background:#ffd43b !important;color:#123b82 !important}
+}
+
 </style>
 </head>
 <body>
