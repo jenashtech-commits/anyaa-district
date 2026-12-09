@@ -768,6 +768,7 @@ footer{background:#111a43;border-top:1px solid rgba(255,255,255,.08);margin-top:
       <a onclick="go('#home')">Home</a>
       <a onclick="go('#about')">About Us</a>
       <a onclick="go('#exec')">Executive</a>
+      <a onclick="go('#leadership')">Leadership &amp; Ministries</a>
       <a onclick="go('#assemblies')">Assemblies</a>
       <a onclick="go('#news')">News</a>
       <a onclick="go('#gallery')">Gallery</a>
@@ -824,6 +825,13 @@ footer{background:#111a43;border-top:1px solid rgba(255,255,255,.08);margin-top:
     <div class="sec-head reveal"><div class="kicker">Leadership</div><h2>District Executive Committee</h2>
       <p>The officers serving and shepherding the Anyaa District.</p></div>
     <div class="grid-exec" id="execGrid"></div>
+  </section>
+
+  <section id="leadership">
+    <div class="sec-head reveal"><div class="kicker">Serving Together</div><h2>Leadership &amp; Ministries</h2>
+      <p>Meet the people serving Anyaa District and discover our ministries.</p></div>
+    <div id="leadershipDirectory"></div>
+    <div id="ministriesAdmin" style="text-align:center;margin-top:22px;display:none"><button class="btn btn-gold" onclick="manageMinistries()">Manage ministries</button></div>
   </section>
 
   <section id="assemblies">
@@ -1775,5 +1783,6 @@ async function installApp(){
 
 <script src="/enhancements.js"></script>
 <script src="/assemblies-directory.js"></script>
+<script src="/leadership-ministries.js"></script>
 </body>
 </html>
