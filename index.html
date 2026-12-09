@@ -1137,7 +1137,7 @@ function openAuth(mode){
         <div class="field"><label>Admin Email</label><input id="au" placeholder="copanyaadistrict@gmail.com"></div>
         <div class="field"><label>Password</label><input id="ap" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdmin()"></div>
         <button class="btn btn-blue full-btn" onclick="doAdmin()">Sign in as Admin</button>
-        <div class="hint">Default — email: <b>copanyaadistrict@gmail.com</b> · password: <b>anyaa2025</b><br>(change the password after first login)</div>
+        <div class="hint">Sign in with an authorised district administrator account.</div>
       </div>`);
     return;
   }
@@ -1775,5 +1775,5 @@ async function installApp(){
 }
 // Service worker registration is performed early in the document head.
 </script>
-</body>
+\n<script src="/enhancements.js"></script>\n</body>
 </html>
