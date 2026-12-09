@@ -117,6 +117,7 @@
       '<div class="district-dash-actions">' +
       '<button onclick="managePosts()">📰 Manage news & events</button>' +
       '<button onclick="manageExec()">👥 Manage leadership</button>' +
+      '<button onclick="manageMinistries()">🤝 Manage ministries</button>' +
       '<button onclick="manageGallery()">🖼 Manage gallery</button>' +
       '<button onclick="manageMedia()">🎧 Manage sermons & resources</button>' +
       '<button onclick="manageLive()">📺 Live stream settings</button>' +
