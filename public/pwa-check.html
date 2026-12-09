@@ -9,19 +9,46 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:24px 16px 40px;background:#f4f6fb;color:#172044;font:16px/1.5 Arial,sans-serif}
 main{max-width:680px;margin:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 8px 28px #16224a18}
-h1{font-size:22px;margin:0 0 8px}p{color:#59647d}.item{padding:13px 0;border-bottom:1px solid #e8ebf2}.name{font-weight:700}.status{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}.pending{color:#8a6410}.ok{color:#137345}.bad{color:#b42318}button{margin-top:18px;border:0;border-radius:10px;background:#23267e;color:white;padding:13px 18px;font-size:16px;font-weight:700}
+h1{font-size:22px;margin:0 0 8px}p{color:#59647d}.item{padding:13px 0;border-bottom:1px solid #e8ebf2}.name{font-weight:700}.status{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}.pending{color:#8a6410}.ok{color:#137345}.bad{color:#b42318}button{margin-top:18px;margin-right:8px;border:0;border-radius:10px;background:#23267e;color:white;padding:13px 18px;font-size:16px;font-weight:700}button:disabled{opacity:.45}
 </style>
 </head>
 <body><main>
 <h1>Anyaa District app installation check</h1>
 <p>This diagnostic checks the live manifest, actual icon dimensions, service-worker scope and whether Chrome reports an install prompt. It does not change the website.</p>
 <div id="results"></div>
-<button onclick="location.reload()">Run check again</button>
+<button id="installButton" disabled onclick="installFromDiagnostic()">Install Anyaa District App</button><button onclick="location.reload()">Run check again</button><p id="installStatus" aria-live="polite">Waiting for Chrome's installation prompt…</p>
 </main>
 <script>
 const results=document.getElementById('results');
 let promptEventSeen=false;
-window.addEventListener('beforeinstallprompt',e=>{promptEventSeen=true;e.preventDefault();});
+let diagnosticPrompt=null;
+const installButton=document.getElementById('installButton');
+const installStatus=document.getElementById('installStatus');
+window.addEventListener('beforeinstallprompt',e=>{
+ promptEventSeen=true;
+ e.preventDefault();
+ diagnosticPrompt=e;
+ installButton.disabled=false;
+ installStatus.textContent='Chrome has offered installation. Tap “Install Anyaa District App” to continue.';
+});
+window.addEventListener('appinstalled',()=>{
+ diagnosticPrompt=null;
+ installButton.disabled=true;
+ installStatus.textContent='Anyaa District App has been installed.';
+});
+async function installFromDiagnostic(){
+ if(!diagnosticPrompt){installStatus.textContent='Chrome has not supplied an installation prompt on this page yet. Refresh and wait for the check.';return;}
+ const prompt=diagnosticPrompt;
+ diagnosticPrompt=null;
+ installButton.disabled=true;
+ try{
+  await prompt.prompt();
+  const choice=await prompt.userChoice;
+  installStatus.textContent=choice&&choice.outcome==='accepted'?'Installation accepted. Check your home screen.':'Installation was dismissed. You can try again later.';
+ }catch(error){
+  installStatus.textContent='Chrome could not open the installation prompt: '+error.message;
+ }
+}
 function row(name,status,detail,cls){const d=document.createElement('div');d.className='item';const n=document.createElement('div');n.className='name';n.textContent=name;const s=document.createElement('span');s.className='status '+(cls||'pending');s.textContent=status+(detail?' — '+detail:'');d.append(n,s);results.append(d);}
 async function inspectIcon(icon){
  const url=new URL(icon.src,location.origin).href;
