@@ -10,6 +10,17 @@
 <meta name="theme-color" content="#23267e" />
 <meta name="description" content="The Church of Pentecost, Anyaa District — worship, assemblies, live stream and more." />
 <link rel="manifest" href="manifest.webmanifest" />
+<script>
+  // Capture Chrome's install event as early as possible so the footer button can use it.
+  window.__deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(event) {
+    event.preventDefault();
+    window.__deferredInstallPrompt = event;
+  });
+  window.addEventListener('appinstalled', function() {
+    window.__deferredInstallPrompt = null;
+  });
+</script>
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1732,10 +1743,18 @@ function socials(){ return (content&&content.social)||{}; }
 function openFacebook(){ window.open(socials().facebook||'https://www.facebook.com/copanyaadistrictofficial','_blank'); }
 function openTikTok(){ window.open(socials().tiktok||'https://www.tiktok.com/@copanyaadistrict','_blank'); }
 function openYouTube(){ const u=socials().youtube; if(u) window.open(u,'_blank'); else alert('YouTube channel link is not set yet. An admin can add it under Settings.'); }
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; });
 async function installApp(){
-  if(deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(e){} deferredPrompt=null; return; }
+  const promptEvent = window.__deferredInstallPrompt;
+  if(promptEvent){
+    window.__deferredInstallPrompt = null;
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch(e) {
+      console.warn('Install prompt could not be completed:', e);
+    }
+    return;
+  }
   const ua=navigator.userAgent||'';
   if(/iphone|ipad|ipod/i.test(ua)){
     alert("Install on iPhone / iPad:\n\n1. Open this page in Safari\n2. Tap the Share button ( the square with an up-arrow )\n3. Choose \"Add to Home Screen\"");
