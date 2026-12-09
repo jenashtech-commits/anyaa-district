@@ -57,16 +57,14 @@ button.addEventListener('click',async()=>{
    button.textContent='Installation started';
    status.textContent='Follow the confirmation on your device to finish installing.';
   }else{
-   button.disabled=false;
-   button.textContent='Try Install Again';
-   status.textContent='Installation was dismissed. You can try again when ready.';
-   deferredPrompt=prompt;
+   button.disabled=true;
+   button.textContent='Installation dismissed';
+   status.textContent='You dismissed the installation. Refresh this page if you want to try again.';
   }
  }catch(error){
-  button.disabled=false;
-  button.textContent='Try Install Again';
+  button.disabled=true;
+  button.textContent='Refresh to try again';
   status.textContent='Could not open the installation prompt. Refresh this page and try again.';
-  deferredPrompt=prompt;
  }
 });
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(error=>{console.warn('Service worker registration failed',error);});}
