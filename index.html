@@ -1029,7 +1029,6 @@ window.addEventListener('load',async()=>{
     members=await DB.get(K_MEMBERS)||[];
     session=await DB.get(K_SESSION);
     if(session && session.type==='admin'){ session=null; await DB.set(K_SESSION,null); }
-    session=await DB.get(K_SESSION);
   }
   renderAll(); renderAcct();
 });
