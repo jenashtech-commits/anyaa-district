@@ -525,6 +525,61 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ o
   nav.menu a:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
   @media(max-width:980px){nav.menu{background:#123b82;border:1px solid rgba(255,212,59,.45)}}
 
+  /* ACCESSIBLE BRAND CONTRAST: blue surfaces use white/yellow text;
+     white and yellow surfaces use deep blue text. */
+  header, header .brand, header .brand b, header .brand small,
+  header nav.menu a, header .acct .who,
+  .bg-wrap, .hero, .hero h1, .hero p, .hero .tag,
+  .sec-head, .sec-head h2, .sec-head p, .sec-head .kicker,
+  .vision, .vision h3, .vision h4, .vision p, .vision span,
+  .exec .photo, .exec .photo *, .asm .top, .asm .top *,
+  .player .placeholder, .player .placeholder *,
+  .home-update-placeholder, .home-update-placeholder *,
+  footer, footer h1, footer h2, footer h3, footer h4, footer h5,
+  footer p, footer a, footer small, .foot, .copy {
+    color:#fff;
+  }
+  header .brand small, .hero .tag, .sec-head .kicker,
+  .vision .kicker, .asm .top small, footer a:hover {
+    color:#ffe078;
+  }
+  header nav.menu a:hover, header nav.menu a.live,
+  .acct .signin, .btn-gold, .btn-blue,
+  .home-updates-head button, .home-update-type,
+  .home-link, .home-link *, .home-update-card,
+  .home-update-card h3, .home-update-card p,
+  .about .card, .about .card *, .pastors, .pastors *,
+  .exec:not(.photo), .exec:not(.photo) *,
+  .asm:not(.top), .asm:not(.top) *,
+  .sched, .sched *, .plat, .plat *,
+  .rescard, .rescard *, .ncard, .ncard *,
+  .val, .val *, .home-updates-head h2,
+  .home-updates-head p, .home-update-date {
+    color:#123b82;
+  }
+  .home-update-type{color:#123b82;background:#fff3bf}
+  .home-updates-head .eyebrow{color:#8a6500}
+  .home-link small,.home-update-date,.home-update-body p,
+  .home-updates-head p,.ncard .ndate,.rescard .ndate{
+    color:#385477;
+  }
+  .home-link{background:#fff}
+  .val{background:#fff8dc}
+  .home-update-card,.about .card,.pastors,.exec,.asm,.sched,.plat,
+  .rescard,.ncard{background:#fff}
+  .vision{background:linear-gradient(145deg,#123b82,#2464b7)}
+  .exec .photo,.asm .top,.player .placeholder,
+  .home-update-placeholder{color:#fff}
+  .btn-blue{background:#174b98;color:#fff}
+  .btn-blue:hover{color:#ffe078}
+  .btn-ghost{color:#fff}
+  .acct .signin,.btn-gold{color:#123b82}
+  .home-updates-head button{color:#fff}
+  .ncard .ntype,.rescard .ntype{color:#fff}
+  .ncard h3,.rescard h3{color:#123b82}
+  nav.mobile-bottom-nav,nav.mobile-bottom-nav button{color:#123b82}
+
+
 </style>
 
 <style id="anyaa-premium-overhaul">
