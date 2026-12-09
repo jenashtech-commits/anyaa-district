@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2a6b">
+<title>Anyaa District — App Installation Check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 40px;background:#f4f6fb;color:#172044;font:16px/1.5 Arial,sans-serif}
+main{max-width:620px;margin:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 8px 28px #16224a18}
+h1{font-size:22px;margin:0 0 8px}p{color:#59647d}.item{padding:13px 0;border-bottom:1px solid #e8ebf2}.name{font-weight:700}.status{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}.pending{color:#8a6410}.ok{color:#137345}.bad{color:#b42318}button{margin-top:18px;border:0;border-radius:10px;background:#23267e;color:white;padding:13px 18px;font-size:16px;font-weight:700}
+</style>
+</head>
+<body><main>
+<h1>Anyaa District app installation check</h1>
+<p>This page checks whether Chrome can load the app files and whether the service worker is registered and active.</p>
+<div id="results"></div>
+<button onclick="location.reload()">Run check again</button>
+</main>
+<script>
+const results=document.getElementById('results');
+function row(name,status,detail,cls){const d=document.createElement('div');d.className='item';const n=document.createElement('div');n.className='name';n.textContent=name;const s=document.createElement('span');s.className='status '+(cls||'pending');s.textContent=status+(detail?' — '+detail:'');d.append(n,s);results.append(d);}
+async function check(){
+ row('Secure HTTPS connection',location.protocol==='https:'?'Available':'Not secure',location.origin,location.protocol==='https:'?'ok':'bad');
+ try{const r=await fetch('/manifest.webmanifest',{cache:'no-store'});const j=await r.json();row('App manifest',r.ok?'Loaded':'Failed',r.status+' · '+(j.name||'No app name'),r.ok&&j.display==='standalone'?'ok':'bad');
+ for(const icon of (j.icons||[])){try{const ir=await fetch('/'+icon.src.replace(/^\//,''),{cache:'no-store'});row('Icon '+icon.sizes,ir.ok?'Loaded':'Failed',ir.status+' · '+icon.src,ir.ok?'ok':'bad')}catch(e){row('Icon '+icon.sizes,'Failed',String(e),'bad')}}
+ }catch(e){row('App manifest','Failed',String(e),'bad')}
+ try{const r=await fetch('/sw.js',{cache:'no-store'});const ct=r.headers.get('content-type')||'unknown';row('Service worker file',r.ok?'Reachable':'Failed',r.status+' · '+ct,r.ok&&ct.includes('javascript')?'ok':r.ok?'pending':'bad')}catch(e){row('Service worker file','Failed',String(e),'bad')}
+ if(!('serviceWorker' in navigator)){row('Service worker support','Not supported by this browser','','bad');return}
+ try{const reg=await navigator.serviceWorker.register('/sw.js',{scope:'/'});row('Service worker registration','Registered',reg.scope,'ok');
+ await navigator.serviceWorker.ready;
+ const active=reg.active||reg.waiting||reg.installing;
+ row('Service worker status',active?active.state:'No worker state',navigator.serviceWorker.controller?'This page is controlled':'Page is not yet controlled',active&&active.state==='activated'?'ok':'pending');
+ }catch(e){row('Service worker registration','Failed',e.name+': '+e.message,'bad')}
+}
+check();
+</script></body></html>
