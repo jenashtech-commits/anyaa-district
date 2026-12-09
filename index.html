@@ -1657,7 +1657,7 @@ async function saveSettings(){
 }
 
 /* MEMBERS list */
-async function viewMembers(){
+async function viewMembersLegacy(){
   if(!requireAdmin())return;
   let list=members;
   if(MODE==='supabase'){ try{ const {data}=await sb.from('profiles').select('name,email,phone,assembly,created_at').order('created_at',{ascending:false}); list=(data||[]).map(m=>({name:m.name,email:m.email,phone:m.phone,asm:m.assembly})); }catch(e){ list=[]; } }
