@@ -96,7 +96,16 @@
   }
 
   main{max-width:1200px;margin:auto;padding:0 20px}
+  main > section:not(#home){display:none}
   section{padding:64px 0;scroll-margin-top:84px}
+  .home-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;max-width:1000px;margin:34px auto 0;text-align:left}
+  .home-link{min-height:112px;padding:17px 16px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.96);color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px;cursor:pointer;box-shadow:0 10px 28px rgba(6,18,52,.2);transition:transform .2s,box-shadow .2s}
+  .home-link:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(6,18,52,.3)}
+  .home-link>span{font-size:20px;color:var(--cop-blue)}
+  .home-link b{font-size:14px;color:var(--cop-blue)}
+  .home-link small{font-size:11.5px;line-height:1.45;color:#65708a}
+  @media(max-width:800px){.home-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-link{min-height:104px;padding:14px}}
+  @media(max-width:380px){.home-links{grid-template-columns:1fr}}
   .sec-head{text-align:center;margin-bottom:36px}
   .sec-head .kicker{color:var(--cop-gold-soft);letter-spacing:4px;font-size:12px;font-weight:800;text-transform:uppercase}
   .sec-head h2{color:#fff;font-size:clamp(30px,5vw,46px);margin-top:6px}
@@ -790,6 +799,16 @@ footer{background:#111a43;border-top:1px solid rgba(255,255,255,.08);margin-top:
       <button class="btn btn-ghost" onclick="go('#assemblies')">Find an Assembly</button>
     </div>
     <div class="stats" id="heroStats"></div>
+    <div class="home-links" aria-label="Explore Anyaa District">
+      <button class="home-link" onclick="go('#about')"><span>✦</span><b>About &amp; Pastors</b><small>Our story, vision and pastoral history</small></button>
+      <button class="home-link" onclick="go('#exec')"><span>♙</span><b>District Executive</b><small>Meet the district leadership</small></button>
+      <button class="home-link" onclick="go('#leadership')"><span>♡</span><b>Our Ministries</b><small>Explore ministries and service groups</small></button>
+      <button class="home-link" onclick="go('#assemblies')"><span>⌂</span><b>Local Assemblies</b><small>Find an assembly and service details</small></button>
+      <button class="home-link" onclick="go('#news')"><span>▤</span><b>News &amp; Events</b><small>Announcements and upcoming programmes</small></button>
+      <button class="home-link" onclick="go('#gallery')"><span>▧</span><b>Photo Gallery</b><small>Moments from district activities</small></button>
+      <button class="home-link" onclick="go('#resources')"><span>♫</span><b>Sermons &amp; Resources</b><small>Messages, audio and publications</small></button>
+      <button class="home-link" onclick="go('#media')"><span>▶</span><b>Live &amp; Media</b><small>Watch services and connect online</small></button>
+    </div>
     <div class="home-cards" id="homeCards"></div>
   </section>
   <section id="gallery">
@@ -1041,7 +1060,7 @@ window.addEventListener('load',async()=>{
   renderAll(); renderAcct();
 });
 
-function go(sel){ document.querySelector('.menu').classList.remove('open'); const id=sel.replace('#',''); document.querySelectorAll('.mobile-bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id)); if(!['home','about','assemblies','gallery'].includes(id)) document.querySelector('.mobile-bottom-nav [data-section="more"]')?.classList.add('active'); document.querySelector(sel)?.scrollIntoView({behavior:'smooth'}); }
+function go(sel){ document.querySelector('.menu').classList.remove('open'); const id=String(sel||'#home').replace('#',''); const target=document.getElementById(id); if(!target)return; document.querySelectorAll('main > section').forEach(section=>{section.style.display=section.id===id?'block':'none';}); document.querySelectorAll('.mobile-bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id)); if(!['home','about','assemblies','gallery'].includes(id)) document.querySelector('.mobile-bottom-nav [data-section="more"]')?.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
 function toggleMobileMore(){ const menu=document.querySelector('.menu'); menu.classList.toggle('open'); document.querySelectorAll('.mobile-bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section==='more'&&menu.classList.contains('open'))); }
 
 /* ================= RENDER ================= */
