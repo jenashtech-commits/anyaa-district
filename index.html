@@ -20,6 +20,13 @@
   window.addEventListener('appinstalled', function() {
     window.__deferredInstallPrompt = null;
   });
+  // Register the service worker immediately, not after window load, so Chrome
+  // can verify the PWA before deciding whether to dispatch the install event.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function(error) {
+      console.warn('Service worker registration failed:', error);
+    });
+  }
 </script>
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -1764,9 +1771,7 @@ async function installApp(){
     alert("Install on Android / Chrome:\n\nOpen the browser menu ( \u22ee ) and tap \"Install app\" or \"Add to Home screen\".\n\n(Installation needs the app to be opened from its hosted web address.)");
   }
 }
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
-}
+// Service worker registration is performed early in the document head.
 </script>
 </body>
 </html>
