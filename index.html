@@ -1027,8 +1027,8 @@ window.addEventListener('load',async()=>{
   }else{
     content=await DB.get(K_CONTENT); if(!content){ content=DEFAULT_CONTENT; await DB.set(K_CONTENT,content); }
     members=await DB.get(K_MEMBERS)||[];
-    if(!await DB.get(K_ADMIN)){ await DB.set(K_ADMIN,{user:CHURCH_EMAIL,pass:hash("anyaa2025")}); }
     session=await DB.get(K_SESSION);
+    if(session && session.type==='admin'){ session=null; await DB.set(K_SESSION,null); }
   }
   renderAll(); renderAcct();
 });
@@ -1137,7 +1137,7 @@ function openAuth(mode){
         <div class="field"><label>Admin Email</label><input id="au" placeholder="copanyaadistrict@gmail.com"></div>
         <div class="field"><label>Password</label><input id="ap" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdmin()"></div>
         <button class="btn btn-blue full-btn" onclick="doAdmin()">Sign in as Admin</button>
-        <div class="hint">Default — email: <b>copanyaadistrict@gmail.com</b> · password: <b>anyaa2025</b><br>(change the password after first login)</div>
+        <div class="hint">Sign in with an authorised district administrator account.</div>
       </div>`);
     return;
   }
@@ -1213,16 +1213,13 @@ async function doAdmin(){
     }catch(e){ showErr('aerr','Login failed.'); }
     return;
   }
-  const admin=await DB.get(K_ADMIN);
-  if($('au').value.trim().toLowerCase()===admin.user.toLowerCase() && hash($('ap').value)===admin.pass){
-    session={type:'admin'}; await DB.set(K_SESSION,session); closeModal(); renderAcct();
-  }else showErr('aerr','Incorrect email or password.');
+  showErr('aerr','Secure administrator sign-in requires the connected Supabase authentication service.');
 }
 async function logout(){ if(MODE==='supabase'){ try{ await sb.auth.signOut(); }catch(e){} session=null; isAdmin=false; } else { session=null; await DB.set(K_SESSION,null); } document.body.classList.remove('editing'); $('editToggle').classList.remove('on'); renderAcct(); }
 
 /* ================= ADMIN: EDIT MODE ================= */
 function toggleEdit(){ const on=document.body.classList.toggle('editing'); $('editToggle').classList.toggle('on',on); }
-function requireAdmin(){ if(!session||session.type!=='admin'){ alert('Admin only.'); return false;} return true; }
+function requireAdmin(){ if(MODE!=='supabase'||!session||session.type!=='admin'){ alert('Administrator access requires a verified Supabase admin session.'); return false;} return true; }
 async function save(){ if(MODE==='supabase'){ try{ const {error}=await sb.from('site_content').update({data:content}).eq('id',1); if(error){ alert('Save failed: '+error.message); return; } }catch(e){ alert('Save failed.'); return; } } else { await DB.set(K_CONTENT,content); } renderAll(); }
 
 function editAbout(){
@@ -1775,5 +1772,7 @@ async function installApp(){
 }
 // Service worker registration is performed early in the document head.
 </script>
+
+<script src="/enhancements.js"></script>
 </body>
 </html>
