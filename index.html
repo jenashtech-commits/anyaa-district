@@ -1071,7 +1071,59 @@ function renderHero(){
     <div class="stat"><b>${s.presbyters}</b><span>Presbyters</span></div>`;
 }
 function renderAbout(){ $('aboutText').innerHTML=content.about.map(p=>`<p>${p}</p>`).join(''); }
-function renderPastors(){ $('pastorList').innerHTML=content.pastors.map(p=>`<div class="pr"><b>${p.name}</b><span>${p.years}</span></div>`).join(''); }
+function renderPastors(){
+  content.pastors=Array.isArray(content.pastors)?content.pastors:[];
+  const adminView=!!(session&&session.type==='admin');
+  $('pastorList').innerHTML=content.pastors.map(p=>`<div class="pr"><b>${esc(p.name||'')}</b><span>${esc(p.years||'')}</span></div>`).join('') || '<p style="color:#7a8095;font-size:13px">Pastor history will be added soon.</p>';
+  const box=document.querySelector('.pastors');
+  let manage=document.getElementById('managePastorsBtn');
+  if(adminView){
+    if(!manage&&box){manage=document.createElement('button');manage.id='managePastorsBtn';manage.type='button';manage.className='btn btn-blue btn-sm';manage.textContent='Manage Pastors';manage.style.marginTop='14px';manage.addEventListener('click',managePastors);box.appendChild(manage);}
+  }else if(manage){manage.remove();}
+}
+function managePastors(){
+  if(!requireAdmin())return;
+  content.pastors=Array.isArray(content.pastors)?content.pastors:[];
+  const rows=content.pastors.map((p,i)=>`<div class="list-row">
+    <div class="ic">${i+1}</div><div class="meta"><b>${esc(p.name||'Unnamed pastor')}</b><span>${esc(p.years||'Service period not set')}</span></div>
+    <button class="edit-pill" onclick="editPastor(${i})">Edit</button>
+    <button class="del-pill" onclick="deletePastor(${i})">Delete</button>
+    <button class="edit-pill" title="Move up" onclick="movePastor(${i},-1)" ${i===0?'disabled':''}>↑</button>
+    <button class="edit-pill" title="Move down" onclick="movePastor(${i},1)" ${i===content.pastors.length-1?'disabled':''}>↓</button>
+  </div>`).join('');
+  modal(`<div class="modal-head"><h3>Manage District Pastors</h3><button class="x" onclick="closeModal()">✕</button></div>
+    <div class="modal-body"><p style="color:#65708b;font-size:13px;margin-bottom:14px">Add new District Pastors, update names and service periods, or arrange the historical order.</p>
+    ${rows||'<p style="color:#7a8095;text-align:center;padding:14px">No pastors have been added yet.</p>'}
+    <button class="btn btn-gold full-btn" onclick="editPastor(-1)">＋ Add District Pastor</button></div>`,true);
+}
+function editPastor(i){
+  if(!requireAdmin())return;
+  const p=i<0?{name:'',years:''}:content.pastors[i]||{name:'',years:''};
+  modal(`<div class="modal-head"><h3>${i<0?'Add':'Edit'} District Pastor</h3><button class="x" onclick="managePastors()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Pastor’s full name</label><input id="pastor_name" value="${esc(p.name||'')}" placeholder="e.g. Ps. John K. Mensah"></div>
+      <div class="field"><label>Years of service</label><input id="pastor_years" value="${esc(p.years||'')}" placeholder="e.g. 2026 – date"></div>
+      <button class="btn btn-blue full-btn" onclick="savePastor(${i})">Save Pastor</button>
+    </div>`,true);
+}
+async function savePastor(i){
+  if(!requireAdmin())return;
+  const name=$('pastor_name').value.trim(), years=$('pastor_years').value.trim();
+  if(!name||!years){alert('Enter the pastor’s name and years of service.');return;}
+  const pastor={name,years};
+  if(i<0)content.pastors.push(pastor);else content.pastors[i]=pastor;
+  await save();managePastors();
+}
+async function deletePastor(i){
+  if(!requireAdmin()||!confirm('Delete this District Pastor record?'))return;
+  content.pastors.splice(i,1);await save();managePastors();
+}
+async function movePastor(i,direction){
+  if(!requireAdmin())return;
+  const next=i+direction;if(next<0||next>=content.pastors.length)return;
+  const item=content.pastors.splice(i,1)[0];content.pastors.splice(next,0,item);
+  await save();managePastors();
+}
 function renderExec(){
   $('execGrid').innerHTML=content.executives.map((e,i)=>`
     <div class="exec reveal">
