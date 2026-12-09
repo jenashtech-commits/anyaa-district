@@ -632,6 +632,82 @@ footer{background:#111a43;border-top:1px solid rgba(255,255,255,.08);margin-top:
   .mobile-bottom-nav button svg{width:19px;height:19px}
   .grid-exec{grid-template-columns:1fr}
 }
+
+/* LAST-WINS mobile navigation styles: keep this after the premium theme */
+@media screen and (max-width:700px){
+  body .mobile-bottom-nav{
+    display:grid !important;
+    position:fixed !important;
+    inset:auto 0 0 0 !important;
+    z-index:9999 !important;
+    width:100% !important;
+    min-height:68px !important;
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    align-items:stretch !important;
+    gap:0 !important;
+    padding:6px 5px calc(6px + env(safe-area-inset-bottom)) !important;
+    margin:0 !important;
+    background:#fff !important;
+    border-top:1px solid #e4e7ef !important;
+    box-shadow:0 -5px 18px rgba(20,30,70,.12) !important;
+  }
+  body .mobile-bottom-nav button{
+    appearance:none !important;
+    -webkit-appearance:none !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:4px !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:54px !important;
+    margin:0 !important;
+    padding:4px 1px !important;
+    border:0 !important;
+    border-radius:9px !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    color:#68728b !important;
+    font-family:Mulish,Arial,sans-serif !important;
+    font-size:10px !important;
+    font-weight:700 !important;
+    line-height:1.1 !important;
+    text-align:center !important;
+  }
+  body .mobile-bottom-nav button.active{
+    color:#23267e !important;
+    background:#f0f2fa !important;
+  }
+  body .mobile-bottom-nav button svg{
+    display:block !important;
+    width:21px !important;
+    height:21px !important;
+    min-width:21px !important;
+    max-width:21px !important;
+    fill:none !important;
+    stroke:currentColor !important;
+    stroke-width:1.8 !important;
+    flex:none !important;
+  }
+  body .mobile-bottom-nav button svg path,
+  body .mobile-bottom-nav button svg circle,
+  body .mobile-bottom-nav button svg rect{
+    fill:none !important;
+    stroke:currentColor !important;
+  }
+  body .mobile-bottom-nav button span{
+    display:block !important;
+    margin:0 !important;
+    padding:0 !important;
+    color:inherit !important;
+    font-family:Mulish,Arial,sans-serif !important;
+    font-size:10px !important;
+    font-weight:700 !important;
+    line-height:1.1 !important;
+    white-space:nowrap !important;
+  }
+}
 </style>
 </head>
 <body>
