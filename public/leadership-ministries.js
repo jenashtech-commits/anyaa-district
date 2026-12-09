@@ -53,7 +53,7 @@ window.editMinistry=function(i){
  '<div class="field"><label>Leader’s position</label><input id="lm_leaderRole" value="'+esc(m.leaderRole||'Ministry Leader')+'"></div>'+
  '<div class="field"><label>Contact phone (optional)</label><input id="lm_phone" value="'+esc(m.phone||'')+'"></div>'+
  '<div class="field"><label>About this ministry</label><textarea id="lm_description">'+esc(m.description||'')+'</textarea></div>'+
- '<div class="field"><label>Photo URL (optional)</label><input id="lm_image" value="'+esc(m.image||m.img||'')+'"><input id="lm_imagefile" type="file" accept="image/*" style="margin-top:8px" onchange="uploadImageField(\\'lm_imagefile\\',\\'lm_image\\',\\'lm_imageinfo\\',\\'ministries\\')"><div class="hint" id="lm_imageinfo"></div></div>'+
+ '<div class="field"><label>Photo URL (optional)</label><input id="lm_image" value="'+esc(m.image||m.img||'')+'"><input id="lm_imagefile" type="file" accept="image/*" style="margin-top:8px" onchange="uploadImageField(\'lm_imagefile\',\'lm_image\',\'lm_imageinfo\',\'ministries\')"><div class="hint" id="lm_imageinfo"></div></div>'+
  '<button class="btn btn-blue full-btn" onclick="saveMinistry('+i+')">Save Ministry</button></div>',true);
 };
 window.saveMinistry=async function(i){
