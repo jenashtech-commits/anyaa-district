@@ -13,8 +13,10 @@
 <script>
   // Capture Chrome's install event as early as possible so the footer button can use it.
   window.__deferredInstallPrompt = null;
+  window.__installEventSeen = false;
   window.addEventListener('beforeinstallprompt', function(event) {
     event.preventDefault();
+    window.__installEventSeen = true;
     window.__deferredInstallPrompt = event;
   });
   window.addEventListener('appinstalled', function() {
@@ -1768,7 +1770,7 @@ async function installApp(){
   } else if(window.matchMedia('(display-mode: standalone)').matches){
     alert("The app is already installed on this device. \ud83d\ude4c");
   } else {
-    alert("Install on Android / Chrome:\n\nOpen the browser menu ( \u22ee ) and tap \"Install app\" or \"Add to Home screen\".\n\n(Installation needs the app to be opened from its hosted web address.)");
+    alert("Install check:\\n\\nPrompt event received on this page: " + (window.__installEventSeen ? "YES" : "NO") + "\\nSaved prompt available: " + (window.__deferredInstallPrompt ? "YES" : "NO") + "\\nService worker controller: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "YES" : "NO") + "\\n\\nPlease send me these results.");
   }
 }
 // Service worker registration is performed early in the document head.
