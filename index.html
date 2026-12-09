@@ -900,6 +900,71 @@ header .burger{background:#ffd43b !important;color:#123b82 !important;border:1px
   header nav.menu a.live{background:#ffd43b !important;color:#123b82 !important}
 }
 
+
+/* Site-wide blue, yellow and white contrast refinement.
+   Keep light surfaces readable and reserve white/yellow text for blue surfaces. */
+:root{
+  --cop-blue:#123b82;
+  --cop-blue-2:#1d56ad;
+  --cop-blue-light:#3979d8;
+  --cop-blue-deep:#09275a;
+  --cop-gold:#ffd43b;
+  --cop-gold-soft:#ffe78a;
+  --cop-red:#b3261e;
+  --cream:#fff9e8;
+  --ink:#142747;
+}
+body{color:#142747;background:#f7f9fd}
+.sec-head .kicker{color:#9a6b00}
+.sec-head h2,.about h3,.pastors h4,.sched h4,
+.ncard h3,.rescard h3,.hcard .hk,.modal-head h3,
+.asm .mem b,.exec b{color:#123b82}
+.sec-head p,.about p,.pastors .pr,.sched .item span,
+.asm .row,.exec span,.ncard p,.rescard p,.ndate{color:#53627d}
+.card,.exec,.asm,.sched,.pastors,.ncard,.rescard,.hcard{
+  background:#fff;color:#142747;border-color:#e3e9f3;
+}
+.val{background:#fff9e8;color:#142747;border-left-color:#ffd43b}
+.val b{color:#123b82}
+.val span{color:#53627d}
+.vision,.asm .top,.chat-head,.msg.me,.list-row .ic,
+.rescard .ntype,.ncard .ntype,.btn-blue,#adminBar{
+  background-color:#123b82;color:#fff;
+}
+.vision h1,.vision h2,.vision h3,.vision h4,
+.vision p,.vision span,.vision b,
+.asm .top h3,.asm .top p,.asm .top span,
+.chat-head h3,.chat-head p,.msg.me p,.msg.me span,
+#adminBar button,#adminBar a{
+  color:#fff;
+}
+.vision .kicker,.asm .top small,.vision a,
+#adminBar .tag{color:#ffe78a}
+.asm .top .badge{background:rgba(255,255,255,.16);color:#fff}
+.btn-blue{border:1px solid #123b82}
+.btn-blue:hover{background:#1d56ad;color:#fff}
+.btn-gold,.district-admin-launch,.acct .signin{
+  background:#ffd43b;color:#123b82;border-color:#ffd43b;
+}
+.btn-gold:hover,.district-admin-launch:hover,.acct .signin:hover{
+  background:#ffe78a;color:#09275a;
+}
+.chip,.edit-pill{background:#fff9e8;color:#123b82;border-color:#e6c85c}
+.chip:hover{background:#123b82;color:#fff}
+.tabs button.active{background:#123b82;color:#fff}
+.list-row .meta b{color:#123b82}
+.modal,.modal-body,.field{color:#142747}
+.modal input,.modal select,.modal textarea{
+  color:#142747;background:#fff;border-color:#cbd5e5;
+}
+.modal input::placeholder,.modal textarea::placeholder{color:#697791}
+.mobile-bottom-nav button.active{color:#123b82;background:#fff9e8}
+.mobile-bottom-nav button.active svg{color:#b18400}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:3px solid #d6a900;outline-offset:2px;
+}
+
 </style>
 </head>
 <body>
