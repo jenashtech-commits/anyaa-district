@@ -6,23 +6,23 @@
   'use strict';
 
   const css = `
-    .district-admin-launch{background:#f4c84b!important;color:#17204f!important;border-color:#f4c84b!important}
-    .district-admin-launch:hover{filter:brightness(1.05)}
+    .district-admin-launch{background:#ffd43b!important;color:#123b82!important;border-color:#ffd43b!important}
+    .district-admin-launch:hover{background:#ffe78a!important;color:#09275a!important}
     .district-dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-    .district-dash-stat{background:#f4f6fc;border:1px solid #e5eaf5;border-radius:14px;padding:16px}
-    .district-dash-stat b{display:block;font-size:25px;color:#23267e;line-height:1.1}
-    .district-dash-stat span{display:block;color:#68728f;font-size:12px;margin-top:6px}
+    .district-dash-stat{background:#fff9e8;border:1px solid #f0df9b;border-radius:14px;padding:16px}
+    .district-dash-stat b{display:block;font-size:25px;color:#123b82;line-height:1.1}
+    .district-dash-stat span{display:block;color:#53627d;font-size:12px;margin-top:6px}
     .district-dash-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-    .district-dash-actions button{border:1px solid #e3e8f2;background:#fff;border-radius:12px;padding:13px;text-align:left;color:#23267e;font:700 13px Mulish,Arial,sans-serif;cursor:pointer}
-    .district-dash-actions button:hover{background:#f3f5fc;border-color:#b9c5e8}
-    .district-health{background:#f8f9fc;border:1px solid #e7eaf2;border-radius:14px;padding:15px;margin-top:14px}
-    .district-health h4{color:#23267e;font-size:19px;margin-bottom:9px}
-    .district-health p{font-size:13px;color:#58627e;padding:5px 0;line-height:1.45}
-    .district-health .good{color:#187747}.district-health .attention{color:#a35a08}
+    .district-dash-actions button{border:1px solid #dce4f0;background:#fff;border-radius:12px;padding:13px;text-align:left;color:#123b82;font:700 13px Mulish,Arial,sans-serif;cursor:pointer}
+    .district-dash-actions button:hover{background:#fff9e8;border-color:#e5c84e}
+    .district-health{background:#f5f8fd;border:1px solid #dfe7f2;border-radius:14px;padding:15px;margin-top:14px}
+    .district-health h4{color:#123b82;font-size:19px;margin-bottom:9px}
+    .district-health p{font-size:13px;color:#34435f;padding:5px 0;line-height:1.45}
+    .district-health .good{color:#176b43}.district-health .attention{color:#8a5200}
     .district-news-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
-    .district-news-filters button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;padding:9px 15px;border-radius:99px;font:700 12px Mulish,Arial,sans-serif;cursor:pointer}
-    .district-news-filters button.active{background:#f4c84b;color:#17204f;border-color:#f4c84b}
-    .district-empty{padding:24px;text-align:center;color:#dce4ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px}
+    .district-news-filters button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;padding:9px 15px;border-radius:99px;font:700 12px Mulish,Arial,sans-serif;cursor:pointer}
+    .district-news-filters button.active{background:#ffd43b;color:#123b82;border-color:#ffd43b}
+    .district-empty{padding:24px;text-align:center;color:#eaf1ff;background:rgba(18,59,130,.08);border:1px solid rgba(18,59,130,.15);border-radius:14px}
     @media(max-width:600px){.district-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.district-dash-actions{grid-template-columns:1fr}}
   `;
   const style = document.createElement('style');
