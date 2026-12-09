@@ -38,16 +38,16 @@
     let errorText='';
     try{
       if(typeof MODE!=='undefined'&&MODE==='supabase'){
-        if(!window.sb) throw new Error('The secure member database is not available. Please sign in again.');
-        const {data,error}=await window.sb.from('profiles').select('name,assembly,created_at').order('created_at',{ascending:false});
+        if(typeof sb==='undefined'||!sb) throw new Error('The secure member database is not available. Please sign in again.');
+        const {data,error}=await sb.from('profiles').select('name,assembly,created_at').order('created_at',{ascending:false});
         if(error)throw error;
         records=(data||[]).map(x=>({name:x.name||'',assembly:x.assembly||'',created_at:x.created_at||''}));
       }else{
-        records=(window.members||[]).map(x=>({name:x.name||'',assembly:x.asm||'',created_at:x.joined||''}));
+        records=((typeof members!=='undefined'&&members)||[]).map(x=>({name:x.name||'',assembly:x.asm||'',created_at:x.joined||''}));
       }
     }catch(e){errorText=e&&e.message?e.message:'Could not load member registrations.';records=[];}
     const counts=new Map();
-    const assemblies=(window.content&&Array.isArray(content.assemblies)?content.assemblies:[]).map(a=>a.name).filter(Boolean);
+    const assemblies=(typeof content!=='undefined'&&Array.isArray(content.assemblies)?content.assemblies:[]).map(a=>a.name).filter(Boolean);
     assemblies.forEach(a=>counts.set(a,0));
     records.forEach(m=>{const key=m.assembly||'Assembly not selected';counts.set(key,(counts.get(key)||0)+1);});
     const countHtml=Array.from(counts.entries()).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([name,n])=>'<div class="member-assembly-count"><span>'+escapeHtml(name)+'</span><b>'+n+'</b></div>').join('');
