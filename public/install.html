@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2a6b">
+<meta name="description" content="Install The Church of Pentecost, Anyaa District app on your device.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<title>Install Anyaa District App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#101650,#23267e 58%,#0a2a6b);font:16px/1.5 Arial,sans-serif;color:#172044}.card{width:min(100%,440px);background:#fff;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 18px 55px #0004}.logo{width:88px;height:88px;object-fit:contain;margin:0 auto 18px}h1{font-size:25px;margin:0 0 10px;color:#20246f}p{color:#5b647b;margin:0 0 20px}.btn{width:100%;border:0;border-radius:12px;padding:15px 18px;background:#23267e;color:white;font-size:17px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.status{min-height:48px;margin-top:16px;font-size:14px}.back{display:inline-block;margin-top:10px;color:#23267e;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="/icon-192.png" alt="Anyaa District app icon">
+<h1>Install Anyaa District App</h1>
+<p>Add the official Anyaa District app to your phone for quick access to church updates, assemblies, media and more.</p>
+<button class="btn" id="installButton" disabled>Preparing installation…</button>
+<div class="status" id="status" aria-live="polite">Checking whether your browser supports installation.</div>
+<a class="back" href="/">Back to Anyaa District website</a>
+</main>
+<script>
+let deferredPrompt=null;
+const button=document.getElementById('installButton');
+const status=document.getElementById('status');
+function showFallback(){
+ button.disabled=true;
+ button.textContent='Installation option unavailable';
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(standalone){status.textContent='The Anyaa District app is already installed on this device.';return;}
+ status.textContent='Chrome has not offered the install prompt yet. Please refresh this page, wait a few seconds, and try again. On iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen.';
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredPrompt=event;
+ button.disabled=false;
+ button.textContent='Install App';
+ status.textContent='Your device is ready to install the Anyaa District app.';
+});
+window.addEventListener('appinstalled',()=>{
+ deferredPrompt=null;
+ button.disabled=true;
+ button.textContent='App Installed';
+ status.textContent='The Anyaa District app has been installed successfully.';
+});
+button.addEventListener('click',async()=>{
+ if(!deferredPrompt){showFallback();return;}
+ const prompt=deferredPrompt;
+ deferredPrompt=null;
+ button.disabled=true;
+ try{
+  await prompt.prompt();
+  const result=await prompt.userChoice;
+  if(result&&result.outcome==='accepted'){
+   button.textContent='Installation started';
+   status.textContent='Follow the confirmation on your device to finish installing.';
+  }else{
+   button.disabled=false;
+   button.textContent='Try Install Again';
+   status.textContent='Installation was dismissed. You can try again when ready.';
+   deferredPrompt=prompt;
+  }
+ }catch(error){
+  button.disabled=false;
+  button.textContent='Try Install Again';
+  status.textContent='Could not open the installation prompt. Refresh this page and try again.';
+  deferredPrompt=prompt;
+ }
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(error=>{console.warn('Service worker registration failed',error);});}
+setTimeout(()=>{if(!deferredPrompt)showFallback();},12000);
+</script>
+</body>
+</html>
